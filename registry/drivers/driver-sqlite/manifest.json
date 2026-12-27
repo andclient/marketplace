@@ -1,0 +1,43 @@
+{
+  "id": "driver-sqlite",
+  "kind": "driver",
+  "name": "SQLite Driver",
+  "version": "0.1.0",
+  "description": "Embedded local SQLite file driver with schema browsing, safe read-only mode, and export helpers.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-sqlite",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-sqlite",
+  "categories": [
+    "sql",
+    "embedded",
+    "sqlite"
+  ],
+  "capabilities": [
+    "sql",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-sqlite.status",
+      "description": "Inspect SQLite Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-sqlite.describe",
+      "description": "Describe schema/objects via SQLite Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

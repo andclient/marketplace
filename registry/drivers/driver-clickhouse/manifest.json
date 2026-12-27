@@ -1,0 +1,43 @@
+{
+  "id": "driver-clickhouse",
+  "kind": "driver",
+  "name": "ClickHouse Driver",
+  "version": "0.1.0",
+  "description": "Analytical columnar SQL driver speaking ClickHouse HTTP JSONCompactEachRow and SQL formats.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-clickhouse",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-clickhouse",
+  "categories": [
+    "sql",
+    "analytics",
+    "olap"
+  ],
+  "capabilities": [
+    "sql",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-clickhouse.status",
+      "description": "Inspect ClickHouse Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-clickhouse.describe",
+      "description": "Describe schema/objects via ClickHouse Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

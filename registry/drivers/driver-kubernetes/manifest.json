@@ -1,0 +1,44 @@
+{
+  "id": "driver-kubernetes",
+  "kind": "driver",
+  "name": "Kubernetes Driver",
+  "version": "0.1.0",
+  "description": "Cluster explorer driver supporting kubeconfig parsing, resource inspection, pod log streaming, and MCP tools.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-kubernetes",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-kubernetes",
+  "categories": [
+    "infra",
+    "cluster",
+    "containers"
+  ],
+  "capabilities": [
+    "resources",
+    "log_stream",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-kubernetes.status",
+      "description": "Inspect Kubernetes Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-kubernetes.describe",
+      "description": "Describe schema/objects via Kubernetes Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

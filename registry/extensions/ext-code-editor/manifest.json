@@ -1,0 +1,36 @@
+{
+  "id": "ext-code-editor",
+  "kind": "extension",
+  "name": "Code & SQL Editor Extension",
+  "version": "0.1.0",
+  "description": "Multi-cursor editor, syntax tokenization packs, regex find/replace, and query formatting helpers.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-code-editor",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/ext-code-editor",
+  "categories": [
+    "editor",
+    "sql",
+    "code"
+  ],
+  "capabilities": [
+    "ui-panel",
+    "commands",
+    "language"
+  ],
+  "permissions": [
+    "workspace"
+  ],
+  "mcp_tools": [
+    {
+      "name": "ext-code-editor.info",
+      "description": "Return status and capabilities for Code & SQL Editor Extension",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

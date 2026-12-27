@@ -1,0 +1,35 @@
+{
+  "id": "ext-terminal",
+  "kind": "extension",
+  "name": "Terminal Emulator Extension",
+  "version": "0.1.0",
+  "description": "Integrated PTY terminal profiles, scrollback search, split sessions, and font/antialiasing sync.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-terminal",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/ext-terminal",
+  "categories": [
+    "terminal",
+    "shell"
+  ],
+  "capabilities": [
+    "ui-panel",
+    "commands",
+    "terminal"
+  ],
+  "permissions": [
+    "workspace"
+  ],
+  "mcp_tools": [
+    {
+      "name": "ext-terminal.info",
+      "description": "Return status and capabilities for Terminal Emulator Extension",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

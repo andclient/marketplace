@@ -1,0 +1,37 @@
+{
+  "id": "ext-api-client",
+  "kind": "extension",
+  "name": "API Client Extension",
+  "version": "0.1.0",
+  "description": "HTTP, REST, GraphQL, WebSocket, and SSE request workbench with environments, cURL export, and Table/JSON response views.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-api-client",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/ext-api-client",
+  "categories": [
+    "api",
+    "http",
+    "graphql"
+  ],
+  "capabilities": [
+    "ui-panel",
+    "commands",
+    "network",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "workspace"
+  ],
+  "mcp_tools": [
+    {
+      "name": "ext-api-client.info",
+      "description": "Return status and capabilities for API Client Extension",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

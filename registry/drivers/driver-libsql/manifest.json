@@ -1,0 +1,43 @@
+{
+  "id": "driver-libsql",
+  "kind": "driver",
+  "name": "libSQL Driver",
+  "version": "0.1.0",
+  "description": "Remote edge SQLite and libSQL HTTP pipeline driver with read-only guardrails and schema browsing.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-libsql",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-libsql",
+  "categories": [
+    "sql",
+    "edge",
+    "libsql"
+  ],
+  "capabilities": [
+    "sql",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-libsql.status",
+      "description": "Inspect libSQL Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-libsql.describe",
+      "description": "Describe schema/objects via libSQL Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

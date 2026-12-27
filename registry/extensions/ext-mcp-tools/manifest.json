@@ -1,0 +1,34 @@
+{
+  "id": "ext-mcp-tools",
+  "kind": "extension",
+  "name": "Core MCP Toolpack",
+  "version": "0.1.0",
+  "description": "Baseline read-only MCP toolpack exposing workspace diagnostics, layout presets, and safe schema discovery.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-mcp-tools",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/ext-mcp-tools",
+  "categories": [
+    "mcp",
+    "automation"
+  ],
+  "capabilities": [
+    "mcp_tools",
+    "commands"
+  ],
+  "permissions": [
+    "workspace"
+  ],
+  "mcp_tools": [
+    {
+      "name": "ext-mcp-tools.info",
+      "description": "Return status and capabilities for Core MCP Toolpack",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "driver-valkey",
+  "kind": "driver",
+  "name": "Valkey Driver",
+  "version": "0.1.0",
+  "description": "High-performance RESP-compatible key-value driver for Valkey clusters and standalone nodes.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-valkey",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-valkey",
+  "categories": [
+    "kv",
+    "cache",
+    "valkey"
+  ],
+  "capabilities": [
+    "key_value",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-valkey.status",
+      "description": "Inspect Valkey Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-valkey.describe",
+      "description": "Describe schema/objects via Valkey Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

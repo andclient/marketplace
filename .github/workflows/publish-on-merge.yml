@@ -1,0 +1,16 @@
+name: Publish Merged Registry
+on:
+  push:
+    branches: [main]
+    paths: ["registry/**/manifest.json"]
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/validate.py
+      - run: python3 scripts/publish.py
+        env:
+          MARKETPLACE_PUBLISH_TOKEN: ${{ secrets.MARKETPLACE_PUBLISH_TOKEN }}
+          MARKETPLACE_PUBLISH_URL: https://aaclient.cc.cd/api/v1/marketplace/publish

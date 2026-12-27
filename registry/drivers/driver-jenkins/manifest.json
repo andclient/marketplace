@@ -1,0 +1,44 @@
+{
+  "id": "driver-jenkins",
+  "kind": "driver",
+  "name": "Jenkins CI Driver",
+  "version": "0.1.0",
+  "description": "CI/CD driver for browsing jobs, build history, triggering builds, and streaming console output.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-jenkins",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-jenkins",
+  "categories": [
+    "cicd",
+    "automation",
+    "builds"
+  ],
+  "capabilities": [
+    "cicd",
+    "log_stream",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-jenkins.status",
+      "description": "Inspect Jenkins CI Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-jenkins.describe",
+      "description": "Describe schema/objects via Jenkins CI Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

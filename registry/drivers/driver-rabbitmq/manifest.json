@@ -1,0 +1,43 @@
+{
+  "id": "driver-rabbitmq",
+  "kind": "driver",
+  "name": "RabbitMQ Driver",
+  "version": "0.1.0",
+  "description": "Message broker driver covering queues, exchanges, bindings, peek/publish via AMQP and management HTTP API.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-rabbitmq",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-rabbitmq",
+  "categories": [
+    "queue",
+    "messaging",
+    "amqp"
+  ],
+  "capabilities": [
+    "queues",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-rabbitmq.status",
+      "description": "Inspect RabbitMQ Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-rabbitmq.describe",
+      "description": "Describe schema/objects via RabbitMQ Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "driver-mysql",
+  "kind": "driver",
+  "name": "MySQL Driver",
+  "version": "0.1.0",
+  "description": "Relational SQL driver for MySQL and MariaDB with table inspection, query console, and per-driver MCP tools.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-mysql",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-mysql",
+  "categories": [
+    "sql",
+    "relational",
+    "mysql"
+  ],
+  "capabilities": [
+    "sql",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-mysql.status",
+      "description": "Inspect MySQL Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-mysql.describe",
+      "description": "Describe schema/objects via MySQL Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

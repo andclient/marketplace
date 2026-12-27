@@ -1,0 +1,43 @@
+{
+  "id": "driver-redis",
+  "kind": "driver",
+  "name": "Redis Driver",
+  "version": "0.1.0",
+  "description": "Key-value store driver with RESP2 command framing, key scanner, TTL inspection, and MCP tools.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-redis",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-redis",
+  "categories": [
+    "kv",
+    "cache",
+    "redis"
+  ],
+  "capabilities": [
+    "key_value",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-redis.status",
+      "description": "Inspect Redis Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-redis.describe",
+      "description": "Describe schema/objects via Redis Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

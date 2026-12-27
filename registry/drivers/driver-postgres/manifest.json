@@ -1,0 +1,44 @@
+{
+  "id": "driver-postgres",
+  "kind": "driver",
+  "name": "PostgreSQL Driver",
+  "version": "0.1.0",
+  "description": "Relational SQL driver for PostgreSQL with schema browsing, EXPLAIN plans, roles, read-only guardrails, and per-driver MCP tools.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-postgres",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-postgres",
+  "categories": [
+    "sql",
+    "relational",
+    "postgres"
+  ],
+  "capabilities": [
+    "sql",
+    "mcp_tools",
+    "explain"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-postgres.status",
+      "description": "Inspect PostgreSQL Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-postgres.describe",
+      "description": "Describe schema/objects via PostgreSQL Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "driver-duckdb",
+  "kind": "driver",
+  "name": "DuckDB Driver",
+  "version": "0.1.0",
+  "description": "Local analytical SQL driver for Parquet, CSV, JSON, and DuckDB files.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-duckdb",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-duckdb",
+  "categories": [
+    "sql",
+    "analytics",
+    "duckdb"
+  ],
+  "capabilities": [
+    "sql",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-duckdb.status",
+      "description": "Inspect DuckDB Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-duckdb.describe",
+      "description": "Describe schema/objects via DuckDB Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

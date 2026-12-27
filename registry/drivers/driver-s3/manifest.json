@@ -1,0 +1,43 @@
+{
+  "id": "driver-s3",
+  "kind": "driver",
+  "name": "S3 & MinIO Object Storage Driver",
+  "version": "0.1.0",
+  "description": "S3-compatible object storage driver with bucket/prefix browser, SigV4 canonical request builder, and previews.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/driver-s3",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/driver-s3",
+  "categories": [
+    "storage",
+    "s3",
+    "minio"
+  ],
+  "capabilities": [
+    "object_storage",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "mcp_tools": [
+    {
+      "name": "driver-s3.status",
+      "description": "Inspect S3 & MinIO Object Storage Driver connection status",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "name": "driver-s3.describe",
+      "description": "Describe schema/objects via S3 & MinIO Object Storage Driver",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

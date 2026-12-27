@@ -1,0 +1,37 @@
+{
+  "id": "ext-proxy",
+  "kind": "extension",
+  "name": "Proxy Inspector Extension",
+  "version": "0.1.0",
+  "description": "Local HTTP/HTTPS CONNECT debugging proxy panel with capture ring buffer, filters, header inspection, and HAR export.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-proxy",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "min_app_version": "0.1.0",
+  "entrypoint": "bin/ext-proxy",
+  "categories": [
+    "proxy",
+    "network",
+    "debugging"
+  ],
+  "capabilities": [
+    "ui-panel",
+    "commands",
+    "network",
+    "mcp_tools"
+  ],
+  "permissions": [
+    "workspace"
+  ],
+  "mcp_tools": [
+    {
+      "name": "ext-proxy.info",
+      "description": "Return status and capabilities for Proxy Inspector Extension",
+      "read_only": true,
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}
