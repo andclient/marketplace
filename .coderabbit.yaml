@@ -1,0 +1,14 @@
+language: en-US
+reviews:
+  profile: assertive
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+      - dev
+  path_instructions:
+    - path: "registry/**/manifest.json"
+      instructions: "Validate package ID format, semver version, clean license, and valid HTTPS repository URL."
+chat:
+  auto_reply: true
