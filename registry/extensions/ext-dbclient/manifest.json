@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "id": "ext-dbclient",
+  "kind": "extension",
+  "name": "Database Client",
+  "version": "0.2.0",
+  "description": "Core database workbench extension providing the Connections explorer, schema browser, table/JSON grid, SQL console, and database driver slot.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/andclient",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "icon": "database",
+  "categories": [
+    "database",
+    "sql",
+    "core"
+  ],
+  "capabilities": [
+    "driver-host",
+    "sql-console",
+    "table-grid",
+    "json-view"
+  ],
+  "verified": true,
+  "installed_by_default": true,
+  "provides_driver_slot": "database",
+  "activity_items": [
+    {
+      "id": "dbclient-explorer",
+      "icon": "database",
+      "label": "Databases",
+      "tooltip": "Databases \u2014 Connections, schemas, and installed drivers",
+      "order": 20,
+      "view_id": "dbclient.connections",
+      "location": "primary"
+    }
+  ],
+  "sidebar_views": [
+    {
+      "id": "dbclient.connections",
+      "container_id": "dbclient-explorer",
+      "title": "DATABASES",
+      "kind": "connections",
+      "empty_message": "No connections yet. Connect using an installed driver or create a sample SQLite database.",
+      "actions": [
+        {
+          "id": "db-new-conn",
+          "label": "Connect",
+          "icon": "plus",
+          "command_id": "dbclient.newConnection",
+          "tooltip": "New connection"
+        },
+        {
+          "id": "db-sample",
+          "label": "Sample",
+          "icon": "file-plus",
+          "command_id": "dbclient.createSampleSqlite",
+          "tooltip": "Create sample SQLite database"
+        },
+        {
+          "id": "db-sql",
+          "label": "SQL",
+          "icon": "code-xml",
+          "command_id": "dbclient.openSqlConsole",
+          "tooltip": "Open SQL Console"
+        },
+        {
+          "id": "db-refresh",
+          "label": "Refresh",
+          "icon": "refresh-cw",
+          "command_id": "dbclient.refreshSchemas",
+          "tooltip": "Refresh schemas"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "db-menu-sql",
+      "location": "view/title",
+      "label": "New SQL Console",
+      "icon": "code-xml",
+      "command_id": "dbclient.openSqlConsole",
+      "group": "navigation"
+    },
+    {
+      "id": "db-menu-conn",
+      "location": "view/title",
+      "label": "New Connection",
+      "icon": "plus",
+      "command_id": "dbclient.newConnection",
+      "group": "navigation"
+    }
+  ],
+  "commands": [
+    {
+      "id": "dbclient.newConnection",
+      "title": "New Connection",
+      "category": "Database",
+      "icon": "plus",
+      "shortcut": "Cmd/Ctrl+Shift+N",
+      "handler": "new-connection",
+      "target": ""
+    },
+    {
+      "id": "dbclient.openSqlConsole",
+      "title": "Open SQL Console",
+      "category": "Database",
+      "icon": "code-xml",
+      "shortcut": "",
+      "handler": "open-sql",
+      "target": ""
+    },
+    {
+      "id": "dbclient.createSampleSqlite",
+      "title": "Create Sample SQLite Database",
+      "category": "Database",
+      "icon": "file-plus",
+      "shortcut": "",
+      "handler": "create-sample-sqlite",
+      "target": ""
+    },
+    {
+      "id": "dbclient.refreshSchemas",
+      "title": "Refresh Schemas",
+      "category": "Database",
+      "icon": "refresh-cw",
+      "shortcut": "",
+      "handler": "refresh-schemas",
+      "target": ""
+    }
+  ],
+  "status_items": [
+    {
+      "id": "db-slot-status",
+      "text": "DB Slot",
+      "tooltip": "Database Client extension active",
+      "icon": "database",
+      "alignment": "left",
+      "command_id": "dbclient.openSqlConsole"
+    }
+  ],
+  "settings_schema": [
+    {
+      "key": "dbclient.defaultLimit",
+      "title": "Default Row Limit",
+      "description": "Maximum rows loaded per page when opening a table.",
+      "type": "select",
+      "default": "200",
+      "options": [
+        "50",
+        "100",
+        "200",
+        "500",
+        "1000"
+      ],
+      "group": "Query Grid"
+    },
+    {
+      "key": "dbclient.safeReadOnlyDefault",
+      "title": "Default Read-Only Mode",
+      "description": "Enable read-only guardrails on new connections by default.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Safety"
+    },
+    {
+      "key": "dbclient.autoFormatJsonCells",
+      "title": "Pretty-Print JSON in Inspector",
+      "description": "Format JSON cell values automatically in the inspector.",
+      "type": "boolean",
+      "default": true,
+      "options": [],
+      "group": "Query Grid"
+    }
+  ],
+  "welcome_markdown": "# Database Client Extension\n\nDefault core extension providing the `database` driver slot.\n\n## Attach Drivers\nInstall any database driver (`driver-sqlite`, `driver-postgres`, `driver-mysql`, `driver-redis`, `driver-valkey`, `driver-clickhouse`, `driver-mongodb`, `driver-duckdb`, `driver-libsql`, `driver-rabbitmq`, `driver-kubernetes`, `driver-s3`, `driver-jenkins`) to add it directly into this extension."
+}

@@ -1,36 +1,90 @@
 {
+  "schema_version": 2,
   "id": "ext-code-editor",
   "kind": "extension",
-  "name": "Code & SQL Editor Extension",
-  "version": "0.1.0",
-  "description": "Multi-cursor editor, syntax tokenization packs, regex find/replace, and query formatting helpers.",
+  "name": "Code & Text Editor",
+  "version": "0.2.0",
+  "description": "Multi-language code, SQL, JSON, and scratchpad editor container with snippet management and formatting preferences.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/ext-code-editor",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/ext-code-editor",
+  "icon": "code-xml",
   "categories": [
     "editor",
-    "sql",
-    "code"
+    "text",
+    "snippets"
   ],
   "capabilities": [
     "ui-panel",
-    "commands",
-    "language"
+    "commands"
   ],
-  "permissions": [
-    "workspace"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "provides_driver_slot": "editor",
+  "activity_items": [
     {
-      "name": "ext-code-editor.info",
-      "description": "Return status and capabilities for Code & SQL Editor Extension",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "id": "code-editor-explorer",
+      "icon": "file-code",
+      "label": "Snippets",
+      "tooltip": "Code & Text Editor \u2014 Snippets & scratchpads",
+      "order": 70,
+      "view_id": "editor.files",
+      "location": "primary"
     }
-  ]
+  ],
+  "sidebar_views": [
+    {
+      "id": "editor.files",
+      "container_id": "code-editor-explorer",
+      "title": "SNIPPETS",
+      "kind": "generic",
+      "empty_message": "Open a scratchpad tab or attach custom language/formatter extensions.",
+      "actions": [
+        {
+          "id": "ed-open",
+          "label": "Open",
+          "icon": "file-plus",
+          "command_id": "editor.openWorkbench",
+          "tooltip": "Open Editor workbench"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "editor.openWorkbench",
+      "title": "Open Code Editor Workbench",
+      "category": "Editor",
+      "icon": "code-xml",
+      "shortcut": "",
+      "handler": "open-workbench",
+      "target": ""
+    }
+  ],
+  "settings_schema": [
+    {
+      "key": "editor.tabSize",
+      "title": "Tab Width",
+      "description": "Spaces per indentation level.",
+      "type": "select",
+      "default": "4",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "group": "Formatting"
+    },
+    {
+      "key": "editor.wordWrap",
+      "title": "Soft Word Wrap",
+      "description": "Wrap long lines inside scratchpad editors.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Display"
+    }
+  ],
+  "welcome_markdown": "# Code & Text Editor\n\nAdds the **Snippets** Activity Bar icon and customizable editor settings."
 }

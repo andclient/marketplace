@@ -1,34 +1,109 @@
 {
+  "schema_version": 2,
   "id": "ext-mcp-tools",
   "kind": "extension",
-  "name": "Core MCP Toolpack",
-  "version": "0.1.0",
-  "description": "Baseline read-only MCP toolpack exposing workspace diagnostics, layout presets, and safe schema discovery.",
+  "name": "MCP Server",
+  "version": "0.2.0",
+  "description": "Built-in Model Context Protocol JSON-RPC 2.0 stdio server exposing scoped read-only tools for installed drivers.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/ext-mcp-tools",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/ext-mcp-tools",
+  "icon": "bot",
   "categories": [
     "mcp",
-    "automation"
+    "automation",
+    "tools"
   ],
   "capabilities": [
-    "mcp_tools",
-    "commands"
+    "mcp-server",
+    "commands",
+    "stdio-rpc"
   ],
-  "permissions": [
-    "workspace"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": true,
+  "provides_driver_slot": "mcp",
+  "activity_items": [
     {
-      "name": "ext-mcp-tools.info",
-      "description": "Return status and capabilities for Core MCP Toolpack",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "id": "mcp-explorer",
+      "icon": "bot",
+      "label": "MCP",
+      "tooltip": "MCP Server \u2014 Registered tools & stdio integration",
+      "order": 40,
+      "view_id": "mcp.tools",
+      "location": "primary"
     }
-  ]
+  ],
+  "sidebar_views": [
+    {
+      "id": "mcp.tools",
+      "container_id": "mcp-explorer",
+      "title": "MCP SERVER",
+      "kind": "mcp-tools",
+      "empty_message": "MCP tools are contributed by the shell and installed drivers.",
+      "actions": [
+        {
+          "id": "mcp-open-panel",
+          "label": "Config",
+          "icon": "braces",
+          "command_id": "mcp.openInspector",
+          "tooltip": "Open MCP Server configuration"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "mcp-menu-open",
+      "location": "view/title",
+      "label": "Open MCP Inspector",
+      "icon": "braces",
+      "command_id": "mcp.openInspector",
+      "group": "navigation"
+    }
+  ],
+  "commands": [
+    {
+      "id": "mcp.openInspector",
+      "title": "Open MCP Server Inspector",
+      "category": "MCP",
+      "icon": "bot",
+      "shortcut": "",
+      "handler": "open-mcp",
+      "target": ""
+    }
+  ],
+  "status_items": [
+    {
+      "id": "mcp-ready",
+      "text": "MCP Ready",
+      "tooltip": "Built-in stdio MCP server ready",
+      "icon": "bot",
+      "alignment": "right",
+      "command_id": "mcp.openInspector"
+    }
+  ],
+  "settings_schema": [
+    {
+      "key": "mcp.readOnlyOnly",
+      "title": "Enforce Read-Only Tools",
+      "description": "Restrict MCP SQL execution to read-only statements.",
+      "type": "boolean",
+      "default": true,
+      "options": [],
+      "group": "Security"
+    },
+    {
+      "key": "mcp.transport",
+      "title": "Server Transport",
+      "description": "Protocol transport for `andclient mcp serve`.",
+      "type": "select",
+      "default": "stdio",
+      "options": [
+        "stdio"
+      ],
+      "group": "Server"
+    }
+  ],
+  "welcome_markdown": "# MCP Server Extension\n\nProvides the `mcp` tool server slot over JSON-RPC 2.0 stdio.\n\n- Run `andclient mcp serve` to expose saved connections and read-only queries."
 }

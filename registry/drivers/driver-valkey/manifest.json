@@ -1,43 +1,74 @@
 {
+  "schema_version": 2,
   "id": "driver-valkey",
   "kind": "driver",
   "name": "Valkey Driver",
-  "version": "0.1.0",
-  "description": "High-performance RESP-compatible key-value driver for Valkey clusters and standalone nodes.",
+  "version": "0.2.0",
+  "description": "Valkey key-value driver compatible with Redis wire protocol, TLS, and key browser.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/driver-valkey",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/driver-valkey",
+  "icon": "zap",
   "categories": [
     "kv",
     "cache",
     "valkey"
   ],
   "capabilities": [
-    "key_value",
-    "mcp_tools"
+    "table_grid",
+    "json_view",
+    "mcp_tools",
+    "kv"
   ],
-  "permissions": [
-    "network"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "requires_extension": "ext-dbclient",
+  "engine_type": "valkey",
+  "adapter": "builtin:valkey",
+  "entrypoint": "bin/driver-valkey",
+  "settings_schema": [
     {
-      "name": "driver-valkey.status",
-      "description": "Inspect Valkey Driver connection status",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "valkey.connectTimeoutSec",
+      "title": "Connect Timeout (sec)",
+      "description": "Timeout when connecting via Valkey Driver.",
+      "type": "select",
+      "default": "10",
+      "options": [
+        "5",
+        "10",
+        "30",
+        "60"
+      ],
+      "group": "Connection"
     },
     {
-      "name": "driver-valkey.describe",
-      "description": "Describe schema/objects via Valkey Driver",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "valkey.readOnlyDefault",
+      "title": "Default Read-Only",
+      "description": "Enable read-only guardrails on new Valkey Driver profiles.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Safety"
     }
-  ]
+  ],
+  "connection_fields": [
+    {
+      "key": "host",
+      "label": "Host",
+      "type": "text",
+      "default": "127.0.0.1",
+      "placeholder": "127.0.0.1",
+      "required": true
+    },
+    {
+      "key": "port",
+      "label": "Port",
+      "type": "number",
+      "default": "6379",
+      "placeholder": "6379",
+      "required": true
+    }
+  ],
+  "welcome_markdown": "# Valkey Driver\n\nAttached to **Database Client** (`ext-dbclient`).\n\n- Adapter: `builtin:valkey`\n- Open **Databases \u2192 Connect** to create a connection using this driver.\n- Tune timeout and safety defaults inside **Settings \u2192 Valkey Driver**."
 }

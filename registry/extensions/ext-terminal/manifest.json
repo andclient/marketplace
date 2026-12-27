@@ -1,35 +1,97 @@
 {
+  "schema_version": 2,
   "id": "ext-terminal",
   "kind": "extension",
-  "name": "Terminal Emulator Extension",
-  "version": "0.1.0",
-  "description": "Integrated PTY terminal profiles, scrollback search, split sessions, and font/antialiasing sync.",
+  "name": "Terminal Extension",
+  "version": "0.2.0",
+  "description": "Integrated terminal container adding shell sessions, split views, and pluggable PTY/SSH driver slot.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/ext-terminal",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/ext-terminal",
+  "icon": "terminal",
   "categories": [
     "terminal",
-    "shell"
+    "shell",
+    "devtools"
   ],
   "capabilities": [
+    "driver-host",
     "ui-panel",
-    "commands",
-    "terminal"
+    "commands"
   ],
-  "permissions": [
-    "workspace"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "provides_driver_slot": "terminal",
+  "activity_items": [
     {
-      "name": "ext-terminal.info",
-      "description": "Return status and capabilities for Terminal Emulator Extension",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "id": "terminal-explorer",
+      "icon": "square-terminal",
+      "label": "Terminals",
+      "tooltip": "Terminals \u2014 Shells & SSH sessions",
+      "order": 50,
+      "view_id": "terminal.sessions",
+      "location": "primary"
     }
-  ]
+  ],
+  "sidebar_views": [
+    {
+      "id": "terminal.sessions",
+      "container_id": "terminal-explorer",
+      "title": "TERMINALS",
+      "kind": "terminals",
+      "empty_message": "Install driver-pty-shell to attach a local shell backend into this extension.",
+      "actions": [
+        {
+          "id": "term-new",
+          "label": "Open",
+          "icon": "terminal",
+          "command_id": "terminal.openWorkbench",
+          "tooltip": "Open Terminal workbench tab"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "terminal.openWorkbench",
+      "title": "Open Terminal Workbench",
+      "category": "Terminal",
+      "icon": "terminal",
+      "shortcut": "",
+      "handler": "open-workbench",
+      "target": ""
+    }
+  ],
+  "settings_schema": [
+    {
+      "key": "terminal.fontFamily",
+      "title": "Terminal Font",
+      "description": "Monospace font family used inside shell sessions.",
+      "type": "select",
+      "default": "Menlo",
+      "options": [
+        "Menlo",
+        "SF Mono",
+        "JetBrains Mono",
+        "monospace"
+      ],
+      "group": "Display"
+    },
+    {
+      "key": "terminal.scrollback",
+      "title": "Scrollback Lines",
+      "description": "Maximum buffered lines per terminal session.",
+      "type": "select",
+      "default": "5000",
+      "options": [
+        "1000",
+        "5000",
+        "10000",
+        "50000"
+      ],
+      "group": "Buffer"
+    }
+  ],
+  "welcome_markdown": "# Terminal Extension\n\nProvides the `terminal` driver slot and **Terminals** sidebar icon.\n\n## Next Step\nInstall **PTY Shell Driver** (`driver-pty-shell`) to attach a shell runtime."
 }

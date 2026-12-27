@@ -14,3 +14,10 @@ jobs:
         env:
           MARKETPLACE_PUBLISH_TOKEN: ${{ secrets.MARKETPLACE_PUBLISH_TOKEN }}
           MARKETPLACE_PUBLISH_URL: https://aaclient.cc.cd/api/v1/marketplace/publish
+      - name: Sync live GitHub releases and registry
+        run: |
+          curl -sfS -X POST -A "andclient-registry-ci/0.2.0" \
+            -H "Authorization: Bearer $MARKETPLACE_PUBLISH_TOKEN" \
+            https://aaclient.cc.cd/api/v1/admin/sync-github
+        env:
+          MARKETPLACE_PUBLISH_TOKEN: ${{ secrets.MARKETPLACE_PUBLISH_TOKEN }}

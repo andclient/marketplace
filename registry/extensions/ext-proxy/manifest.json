@@ -1,37 +1,92 @@
 {
+  "schema_version": 2,
   "id": "ext-proxy",
   "kind": "extension",
-  "name": "Proxy Inspector Extension",
-  "version": "0.1.0",
-  "description": "Local HTTP/HTTPS CONNECT debugging proxy panel with capture ring buffer, filters, header inspection, and HAR export.",
+  "name": "HTTP Proxy Inspector",
+  "version": "0.2.0",
+  "description": "Traffic interception, TLS inspection rules, request replay, and pluggable proxy engine slot.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/ext-proxy",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/ext-proxy",
+  "icon": "radar",
   "categories": [
     "proxy",
     "network",
-    "debugging"
+    "security"
   ],
   "capabilities": [
+    "driver-host",
     "ui-panel",
     "commands",
-    "network",
-    "mcp_tools"
+    "network"
   ],
-  "permissions": [
-    "workspace"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "provides_driver_slot": "proxy",
+  "activity_items": [
     {
-      "name": "ext-proxy.info",
-      "description": "Return status and capabilities for Proxy Inspector Extension",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "id": "proxy-explorer",
+      "icon": "radar",
+      "label": "Proxy",
+      "tooltip": "HTTP Proxy \u2014 Live captures & replay rules",
+      "order": 60,
+      "view_id": "proxy.traffic",
+      "location": "primary"
     }
-  ]
+  ],
+  "sidebar_views": [
+    {
+      "id": "proxy.traffic",
+      "container_id": "proxy-explorer",
+      "title": "PROXY TRAFFIC",
+      "kind": "proxy-traffic",
+      "empty_message": "Install driver-mitm-proxy to start capturing HTTP/HTTPS traffic.",
+      "actions": [
+        {
+          "id": "prx-open",
+          "label": "Inspector",
+          "icon": "radar",
+          "command_id": "proxy.openWorkbench",
+          "tooltip": "Open Proxy Inspector"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "proxy.openWorkbench",
+      "title": "Open Proxy Inspector",
+      "category": "Proxy",
+      "icon": "radar",
+      "shortcut": "",
+      "handler": "open-workbench",
+      "target": ""
+    }
+  ],
+  "settings_schema": [
+    {
+      "key": "proxy.listenPort",
+      "title": "Proxy Listen Port",
+      "description": "Default local port for proxy capture.",
+      "type": "select",
+      "default": "8080",
+      "options": [
+        "8080",
+        "8888",
+        "9090"
+      ],
+      "group": "Capture"
+    },
+    {
+      "key": "proxy.redactAuthHeaders",
+      "title": "Redact Auth Headers",
+      "description": "Mask Authorization and Cookie headers in exported captures.",
+      "type": "boolean",
+      "default": true,
+      "options": [],
+      "group": "Privacy"
+    }
+  ],
+  "welcome_markdown": "# HTTP Proxy Inspector\n\nProvides the `proxy` driver slot and **Proxy** Activity Bar icon.\n\n## Next Step\nInstall **MITM Proxy Driver** (`driver-mitm-proxy`) to attach the capture engine."
 }

@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "driver-mitm-proxy",
+  "kind": "driver",
+  "name": "MITM Proxy Driver",
+  "version": "0.2.0",
+  "description": "HTTP/HTTPS interception and replay capture engine attached to the HTTP Proxy Inspector extension.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-proxy",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "icon": "shield",
+  "categories": [
+    "proxy",
+    "capture",
+    "tls"
+  ],
+  "capabilities": [
+    "proxy",
+    "network"
+  ],
+  "verified": true,
+  "installed_by_default": false,
+  "requires_extension": "ext-proxy",
+  "engine_type": "proxy",
+  "adapter": "external:stdio",
+  "settings_schema": [
+    {
+      "key": "mitm.upstreamVerify",
+      "title": "Verify Upstream TLS",
+      "description": "Validate certificates of proxied upstream servers.",
+      "type": "boolean",
+      "default": true,
+      "options": [],
+      "group": "Security"
+    }
+  ],
+  "welcome_markdown": "# MITM Proxy Driver\n\nAttached to **HTTP Proxy Inspector** (`ext-proxy`). Configure TLS verification rules inside Settings."
+}

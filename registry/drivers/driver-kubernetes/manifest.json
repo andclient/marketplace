@@ -1,44 +1,66 @@
 {
+  "schema_version": 2,
   "id": "driver-kubernetes",
   "kind": "driver",
   "name": "Kubernetes Driver",
-  "version": "0.1.0",
-  "description": "Cluster explorer driver supporting kubeconfig parsing, resource inspection, pod log streaming, and MCP tools.",
+  "version": "0.2.0",
+  "description": "Kubernetes cluster driver package for namespaces, pods, deployments, services, and logs.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/driver-kubernetes",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/driver-kubernetes",
+  "icon": "container",
   "categories": [
     "infra",
-    "cluster",
-    "containers"
+    "containers",
+    "kubernetes"
   ],
   "capabilities": [
-    "resources",
-    "log_stream",
-    "mcp_tools"
+    "table_grid",
+    "json_view",
+    "mcp_tools",
+    "infra"
   ],
-  "permissions": [
-    "network"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "requires_extension": "ext-dbclient",
+  "engine_type": "kubernetes",
+  "adapter": "external:stdio",
+  "entrypoint": "bin/driver-kubernetes",
+  "settings_schema": [
     {
-      "name": "driver-kubernetes.status",
-      "description": "Inspect Kubernetes Driver connection status",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "kubernetes.connectTimeoutSec",
+      "title": "Connect Timeout (sec)",
+      "description": "Timeout when connecting via Kubernetes Driver.",
+      "type": "select",
+      "default": "10",
+      "options": [
+        "5",
+        "10",
+        "30",
+        "60"
+      ],
+      "group": "Connection"
     },
     {
-      "name": "driver-kubernetes.describe",
-      "description": "Describe schema/objects via Kubernetes Driver",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "kubernetes.readOnlyDefault",
+      "title": "Default Read-Only",
+      "description": "Enable read-only guardrails on new Kubernetes Driver profiles.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Safety"
     }
-  ]
+  ],
+  "connection_fields": [
+    {
+      "key": "file_path",
+      "label": "Kubeconfig Path",
+      "type": "path",
+      "default": "~/.kube/config",
+      "placeholder": "~/.kube/config",
+      "required": true
+    }
+  ],
+  "welcome_markdown": "# Kubernetes Driver\n\nAttached to **Database Client** (`ext-dbclient`).\n\n- Adapter: `external:stdio`\n- Open **Databases \u2192 Connect** to create a connection using this driver.\n- Tune timeout and safety defaults inside **Settings \u2192 Kubernetes Driver**."
 }

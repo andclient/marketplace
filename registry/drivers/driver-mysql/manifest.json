@@ -1,43 +1,83 @@
 {
+  "schema_version": 2,
   "id": "driver-mysql",
   "kind": "driver",
-  "name": "MySQL Driver",
-  "version": "0.1.0",
-  "description": "Relational SQL driver for MySQL and MariaDB with table inspection, query console, and per-driver MCP tools.",
+  "name": "MySQL / MariaDB Driver",
+  "version": "0.2.0",
+  "description": "MySQL and MariaDB async driver with schema inspection, query console, and CSV/JSON/SQL exports.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/driver-mysql",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/driver-mysql",
+  "icon": "database",
   "categories": [
     "sql",
     "relational",
     "mysql"
   ],
   "capabilities": [
+    "table_grid",
+    "json_view",
+    "mcp_tools",
     "sql",
-    "mcp_tools"
+    "where_filter"
   ],
-  "permissions": [
-    "network"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "requires_extension": "ext-dbclient",
+  "engine_type": "mysql",
+  "adapter": "builtin:mysql",
+  "entrypoint": "bin/driver-mysql",
+  "settings_schema": [
     {
-      "name": "driver-mysql.status",
-      "description": "Inspect MySQL Driver connection status",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "mysql.connectTimeoutSec",
+      "title": "Connect Timeout (sec)",
+      "description": "Timeout when connecting via MySQL / MariaDB Driver.",
+      "type": "select",
+      "default": "10",
+      "options": [
+        "5",
+        "10",
+        "30",
+        "60"
+      ],
+      "group": "Connection"
     },
     {
-      "name": "driver-mysql.describe",
-      "description": "Describe schema/objects via MySQL Driver",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "mysql.readOnlyDefault",
+      "title": "Default Read-Only",
+      "description": "Enable read-only guardrails on new MySQL / MariaDB Driver profiles.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Safety"
     }
-  ]
+  ],
+  "connection_fields": [
+    {
+      "key": "host",
+      "label": "Host",
+      "type": "text",
+      "default": "127.0.0.1",
+      "placeholder": "127.0.0.1",
+      "required": true
+    },
+    {
+      "key": "port",
+      "label": "Port",
+      "type": "number",
+      "default": "3306",
+      "placeholder": "3306",
+      "required": true
+    },
+    {
+      "key": "database",
+      "label": "Database",
+      "type": "text",
+      "default": "",
+      "placeholder": "app_db",
+      "required": false
+    }
+  ],
+  "welcome_markdown": "# MySQL / MariaDB Driver\n\nAttached to **Database Client** (`ext-dbclient`).\n\n- Adapter: `builtin:mysql`\n- Open **Databases \u2192 Connect** to create a connection using this driver.\n- Tune timeout and safety defaults inside **Settings \u2192 MySQL / MariaDB Driver**."
 }

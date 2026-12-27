@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "id": "driver-pty-shell",
+  "kind": "driver",
+  "name": "PTY Shell Driver",
+  "version": "0.2.0",
+  "description": "Local shell and pseudo-terminal backend driver for the Terminal Extension.",
+  "author": "Unstring",
+  "license": "MIT OR Apache-2.0",
+  "repo_url": "https://github.com/andclient/ext-terminal",
+  "homepage": "https://aaclient.cc.cd/marketplace",
+  "icon": "terminal",
+  "categories": [
+    "terminal",
+    "pty",
+    "shell"
+  ],
+  "capabilities": [
+    "pty",
+    "shell"
+  ],
+  "verified": true,
+  "installed_by_default": false,
+  "requires_extension": "ext-terminal",
+  "engine_type": "pty",
+  "adapter": "external:stdio",
+  "settings_schema": [
+    {
+      "key": "pty.defaultShell",
+      "title": "Default Shell",
+      "description": "Shell executable launched for new sessions.",
+      "type": "select",
+      "default": "/bin/zsh",
+      "options": [
+        "/bin/zsh",
+        "/bin/bash",
+        "pwsh.exe"
+      ],
+      "group": "Shell"
+    }
+  ],
+  "welcome_markdown": "# PTY Shell Driver\n\nAttached to **Terminal Extension** (`ext-terminal`). Configure your preferred shell inside Settings."
+}

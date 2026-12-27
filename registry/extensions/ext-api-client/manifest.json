@@ -1,37 +1,113 @@
 {
+  "schema_version": 2,
   "id": "ext-api-client",
   "kind": "extension",
   "name": "API Client Extension",
-  "version": "0.1.0",
-  "description": "HTTP, REST, GraphQL, WebSocket, and SSE request workbench with environments, cURL export, and Table/JSON response views.",
+  "version": "0.2.0",
+  "description": "HTTP, REST, GraphQL, and SSE request workbench with collections, JSON viewer, and pluggable transport driver slot.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/ext-api-client",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/ext-api-client",
+  "icon": "globe",
   "categories": [
     "api",
     "http",
     "graphql"
   ],
   "capabilities": [
+    "driver-host",
     "ui-panel",
     "commands",
-    "network",
-    "mcp_tools"
+    "network"
   ],
-  "permissions": [
-    "workspace"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "provides_driver_slot": "api-client",
+  "activity_items": [
     {
-      "name": "ext-api-client.info",
-      "description": "Return status and capabilities for API Client Extension",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "id": "api-client-explorer",
+      "icon": "globe",
+      "label": "API Client",
+      "tooltip": "API Client \u2014 Collections & HTTP requests",
+      "order": 30,
+      "view_id": "api.collections",
+      "location": "primary"
     }
-  ]
+  ],
+  "sidebar_views": [
+    {
+      "id": "api.collections",
+      "container_id": "api-client-explorer",
+      "title": "API CLIENT",
+      "kind": "api-collections",
+      "empty_message": "Install driver-http-rest to send live HTTP/REST requests from request tabs.",
+      "actions": [
+        {
+          "id": "api-new-req",
+          "label": "New Request",
+          "icon": "plus",
+          "command_id": "api.openClient",
+          "tooltip": "Open HTTP request tab"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "api-menu-open",
+      "location": "view/title",
+      "label": "New HTTP Request",
+      "icon": "plus",
+      "command_id": "api.openClient",
+      "group": "navigation"
+    }
+  ],
+  "commands": [
+    {
+      "id": "api.openClient",
+      "title": "New HTTP Request",
+      "category": "API Client",
+      "icon": "globe",
+      "shortcut": "",
+      "handler": "open-api",
+      "target": ""
+    }
+  ],
+  "status_items": [
+    {
+      "id": "api-status",
+      "text": "API Ready",
+      "tooltip": "API Client extension enabled",
+      "icon": "globe",
+      "alignment": "left",
+      "command_id": "api.openClient"
+    }
+  ],
+  "settings_schema": [
+    {
+      "key": "api.timeoutSec",
+      "title": "Request Timeout (seconds)",
+      "description": "Default timeout for outgoing API requests.",
+      "type": "select",
+      "default": "15",
+      "options": [
+        "5",
+        "15",
+        "30",
+        "60"
+      ],
+      "group": "Network"
+    },
+    {
+      "key": "api.verifyTls",
+      "title": "Verify TLS Certificates",
+      "description": "Validate server TLS certificates on HTTPS calls.",
+      "type": "boolean",
+      "default": true,
+      "options": [],
+      "group": "Security"
+    }
+  ],
+  "welcome_markdown": "# API Client Extension\n\nAdds the **API Client** icon to the Activity Bar and provides the `api-client` driver slot.\n\n## Next Step\nInstall **HTTP REST Driver** (`driver-http-rest`) to execute live HTTP requests."
 }

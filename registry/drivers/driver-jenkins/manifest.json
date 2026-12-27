@@ -1,44 +1,66 @@
 {
+  "schema_version": 2,
   "id": "driver-jenkins",
   "kind": "driver",
-  "name": "Jenkins CI Driver",
-  "version": "0.1.0",
-  "description": "CI/CD driver for browsing jobs, build history, triggering builds, and streaming console output.",
+  "name": "Jenkins Driver",
+  "version": "0.2.0",
+  "description": "Jenkins build server driver package for jobs, pipelines, build history, and console output.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/driver-jenkins",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/driver-jenkins",
+  "icon": "hammer",
   "categories": [
-    "cicd",
+    "ci",
     "automation",
-    "builds"
+    "jenkins"
   ],
   "capabilities": [
-    "cicd",
-    "log_stream",
-    "mcp_tools"
+    "table_grid",
+    "json_view",
+    "mcp_tools",
+    "infra"
   ],
-  "permissions": [
-    "network"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": false,
+  "requires_extension": "ext-dbclient",
+  "engine_type": "jenkins",
+  "adapter": "external:stdio",
+  "entrypoint": "bin/driver-jenkins",
+  "settings_schema": [
     {
-      "name": "driver-jenkins.status",
-      "description": "Inspect Jenkins CI Driver connection status",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "jenkins.connectTimeoutSec",
+      "title": "Connect Timeout (sec)",
+      "description": "Timeout when connecting via Jenkins Driver.",
+      "type": "select",
+      "default": "10",
+      "options": [
+        "5",
+        "10",
+        "30",
+        "60"
+      ],
+      "group": "Connection"
     },
     {
-      "name": "driver-jenkins.describe",
-      "description": "Describe schema/objects via Jenkins CI Driver",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "jenkins.readOnlyDefault",
+      "title": "Default Read-Only",
+      "description": "Enable read-only guardrails on new Jenkins Driver profiles.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Safety"
     }
-  ]
+  ],
+  "connection_fields": [
+    {
+      "key": "url",
+      "label": "Server URL",
+      "type": "url",
+      "default": "http://127.0.0.1:8080",
+      "placeholder": "https://ci.example.com",
+      "required": true
+    }
+  ],
+  "welcome_markdown": "# Jenkins Driver\n\nAttached to **Database Client** (`ext-dbclient`).\n\n- Adapter: `external:stdio`\n- Open **Databases \u2192 Connect** to create a connection using this driver.\n- Tune timeout and safety defaults inside **Settings \u2192 Jenkins Driver**."
 }

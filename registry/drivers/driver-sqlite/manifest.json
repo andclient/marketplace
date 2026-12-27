@@ -1,43 +1,67 @@
 {
+  "schema_version": 2,
   "id": "driver-sqlite",
   "kind": "driver",
   "name": "SQLite Driver",
-  "version": "0.1.0",
-  "description": "Embedded local SQLite file driver with schema browsing, safe read-only mode, and export helpers.",
+  "version": "0.2.0",
+  "description": "Embedded local SQLite file driver with schema introspection, foreign keys, WHERE/ORDER BY filters, and JSON view.",
   "author": "Unstring",
   "license": "MIT OR Apache-2.0",
   "repo_url": "https://github.com/andclient/driver-sqlite",
   "homepage": "https://aaclient.cc.cd/marketplace",
-  "min_app_version": "0.1.0",
-  "entrypoint": "bin/driver-sqlite",
+  "icon": "file-code",
   "categories": [
     "sql",
     "embedded",
     "sqlite"
   ],
   "capabilities": [
+    "table_grid",
+    "json_view",
+    "mcp_tools",
     "sql",
-    "mcp_tools"
+    "where_filter"
   ],
-  "permissions": [
-    "network"
-  ],
-  "mcp_tools": [
+  "verified": true,
+  "installed_by_default": true,
+  "requires_extension": "ext-dbclient",
+  "engine_type": "sqlite",
+  "adapter": "builtin:sqlite",
+  "entrypoint": "bin/driver-sqlite",
+  "settings_schema": [
     {
-      "name": "driver-sqlite.status",
-      "description": "Inspect SQLite Driver connection status",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "sqlite.connectTimeoutSec",
+      "title": "Connect Timeout (sec)",
+      "description": "Timeout when connecting via SQLite Driver.",
+      "type": "select",
+      "default": "10",
+      "options": [
+        "5",
+        "10",
+        "30",
+        "60"
+      ],
+      "group": "Connection"
     },
     {
-      "name": "driver-sqlite.describe",
-      "description": "Describe schema/objects via SQLite Driver",
-      "read_only": true,
-      "input_schema": {
-        "type": "object"
-      }
+      "key": "sqlite.readOnlyDefault",
+      "title": "Default Read-Only",
+      "description": "Enable read-only guardrails on new SQLite Driver profiles.",
+      "type": "boolean",
+      "default": false,
+      "options": [],
+      "group": "Safety"
     }
-  ]
+  ],
+  "connection_fields": [
+    {
+      "key": "file_path",
+      "label": "SQLite File Path",
+      "type": "path",
+      "default": "",
+      "placeholder": "/path/to/database.db",
+      "required": true
+    }
+  ],
+  "welcome_markdown": "# SQLite Driver\n\nAttached to **Database Client** (`ext-dbclient`).\n\n- Adapter: `builtin:sqlite`\n- Open **Databases \u2192 Connect** to create a connection using this driver.\n- Tune timeout and safety defaults inside **Settings \u2192 SQLite Driver**."
 }
